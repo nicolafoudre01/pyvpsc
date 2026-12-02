@@ -37,7 +37,7 @@ def _iterate(D, agg, law, kind, a, nq, relax, tol, max_iter, sigma0, verbose, hi
         # ---- step 2: self-consistent estimate of the effective stiffness
         if Lbar is None:
             Lbar = sum(w[g] * L[g] for g in range(G))            # start: Voigt average of L_g    
-        for it in range(1, max_iter + 1):                        # nested loop for self-consistent Lbar
+        for iter in range(1, max_iter + 1):                      # nested loop for self-consistent Lbar
             P = ptensor(a[0], a[1], a[2], Lbar, nq)
             Q = np.linalg.inv(P) - Lbar
             L_moy = sum(f * np.linalg.inv(L + Q) for f, L in zip(w, L))
@@ -46,7 +46,7 @@ def _iterate(D, agg, law, kind, a, nq, relax, tol, max_iter, sigma0, verbose, hi
             err = np.max(np.abs(L_new - Lbar)) / np.max(np.abs(L_new))
             Lbar = L_new
             if verbose:
-                print(f"iter {it:3d}  err = {err:.3e}")
+                print(f"iter {iter:3d}  err = {err:.3e}")
             if err < tol:
                 break
             else:
