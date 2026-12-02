@@ -35,7 +35,7 @@ def _iterate(D, agg, law, kind, a, nq, relax, tol, max_iter, sigma0, verbose, hi
             L.append(np.linalg.inv(M_g))
             d0.append(d0_g)
 
-        # ---- step 2: ONE self-consistent update of Lbar (warm start from previous it)
+        # ---- step 2: self-consistent update of Lbar (warm start from previous it)
         if Lbar is None:                                      # Beginning of the first iteration: Lbar is None
             Lbar = sum(w[g] * L[g] for g in range(G))         # Voigt-type start
         P = ptensor(a[0], a[1], a[2], Lbar, nq)               # single ptensor call / iteration
