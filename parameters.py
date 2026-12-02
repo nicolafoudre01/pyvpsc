@@ -47,8 +47,8 @@ K_PEN = None               # Hutchinson penalty bulk modulus; None -> 1e4 * mean
 # Macroscopic strain-rate tensor in the SAMPLE axes (1 = x, 2 = y, 3 = z).
 # Must be symmetric and traceless.  All components of D are imposed.
 EPS_RATE = 1.0
-D = EPS_RATE * np.array([[-0.5, 0.0, 0.0],
-                         [0.0 , 1.0, 0.0],
+D = EPS_RATE * np.array([[ 1.0, 0.0, 0.0],
+                         [0.0 ,-0.5, 0.0],
                          [0.0 , 0.0,-0.5]])               # uniaxial tension along yy
 # D = EPS_RATE * np.array([[0, .5, 0], [.5, 0, 0], [0, 0, 0]])   # simple shear (symmetric part)
 
